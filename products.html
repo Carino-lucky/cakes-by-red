@@ -3,57 +3,76 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Bakes By Red</title>
+    <title>Our Cakes - Bakes by Reds | Custom Cakes & Sweet Treats</title>
+    <meta name="description" content="Browse our delicious collection of handcrafted cakes including vanilla, chocolate, black forest, rainbow cakes and more. Custom sizes and flavors available." />
+    <meta name="keywords" content="cake menu, custom cakes, vanilla cake, chocolate cake, black forest, rainbow cake, cake prices, Eldoret bakery" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://bakesbyreds.com/products" />
+    <meta property="og:title" content="Our Cakes - Bakes by Reds | Custom Cakes & Sweet Treats" />
+    <meta property="og:description" content="Browse our delicious collection of handcrafted cakes including vanilla, chocolate, black forest, rainbow cakes and more." />
+    <meta property="og:image" content="./images/Vanilla Cake.jpg" />
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="./images/logo.jpg" />
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+    
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <header>
-      <nav>
-        <a href="index.html" class="logo">BAKES BY REDS </a>
-        <ul>
-          <li><a href="./index.html">Home</a></li>
+      <nav class="navbar">
+        <div class="logo">Bakes by Reds</div>
+
+        <!-- Hamburger menu for mobile -->
+        <input type="checkbox" id="menu-toggle" />
+        <label for="menu-toggle" class="menu-icon">&#9776;</label>
+
+        <!-- Navigation links -->
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
           <li><a href="About.html">About Us</a></li>
-          <li><a href="products.html">Menu</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="order.html">Order</a></li>
           <li><a href="gallery.html">Gallery</a></li>
-          <li><a href="Contact.html">Contact us</a></li>
-          <li><a href="order.html">Order now</a></li>
+          <li><a href="Contact.html">Contact</a></li>
         </ul>
 
         <ul>
           <li>
-            <a href="https://instagram.com/bubbletea"
+            <a href="https://instagram.com/bakesbyreds"
               ><ion-icon name="logo-instagram"></ion-icon
             ></a>
           </li>
           <li>
-            <a href="https://twitter.com/bubbletea"
-              ><ion-icon name="logo-twitter"></ion-icon
+            <a href="https://www.tiktok.com/@bakesbyreds"
+              ><ion-icon name="logo-tiktok"></ion-icon
             ></a>
           </li>
           <li>
-            <a href="https://facebooky.com/bubbletea"
-              ><ion-icon name="logo-facebook"></ion-icon
+            <a href="https://wa.me/254718172185"
+              ><ion-icon name="logo-whatsapp"></ion-icon
             ></a>
           </li>
         </ul>
       </nav>
     </header>
-    <!DOCTYPE html>
-    <html lang="en">
-      <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Our Cakes - Bakes by Reds</title>
-        <link rel="stylesheet" href="styles.css" />
-      </head>
-      <body>
-        <section class="products-section">
+    
+    <section class="products-section">
           <h1>Our Cakes</h1>
 
           <div class="products-grid">
             <!-- 1 -->
             <div class="product-card">
-              <img src="images/Vanilla Cake.jpg " alt="Vanilla Cake" />
+              <img src="images/Vanilla Cake.jpg" alt="Delicious vanilla cake with smooth frosting and elegant decoration by Bakes by Reds" />
               <h2>Vanilla Cake</h2>
               <table class="price-table">
                 <tr>
@@ -96,7 +115,7 @@
             <div class="product-card">
               <img
                 src="images/Orange Creamsicle Layer Cake.jpg"
-                alt="Orange Cake"
+                alt="Refreshing orange creamsicle layer cake with citrus flavor and beautiful layered design"
               />
               <h2>Orange Cake</h2>
               <table class="price-table">
@@ -138,7 +157,7 @@
 
             <!-- 3 -->
             <div class="product-card">
-              <img src="images/BlackForest Cake.jpg" alt="Black Forest Cake" />
+              <img src="images/BlackForest Cake.jpg" alt="Classic Black Forest cake with chocolate layers, cherries, and whipped cream decoration" />
               <h2>Black Forest Cake</h2>
               <table class="price-table">
                 <tr>
@@ -363,7 +382,7 @@
             <div class="product-card">
               <img
                 src="images/_Amazing Recipe for Chocolate Cake_.jpg"
-                alt="Chocolate Cake"
+                alt="Rich and moist chocolate cake with decadent chocolate frosting and elegant presentation"
               />
               <h2>Chocolate Cake</h2>
               <table class="price-table">
@@ -635,7 +654,7 @@
             <div class="product-card">
               <img
                 src="images/Rainbow Drip Cake Magic.jpg"
-                alt="Rainbow Cake"
+                alt="Colorful rainbow drip cake with vibrant colors and magical design perfect for celebrations"
               />
               <h2>Rainbow Cake</h2>
               <table class="price-table">
@@ -676,8 +695,6 @@
             </div>
           </div>
         </section>
-      </body>
-    </html>
 
     <footer class="site-footer">
       <div class="footer-container">
@@ -741,5 +758,6 @@
       nomodule
       src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"
     ></script>
+    <script src="script.js"></script>
   </body>
 </html>

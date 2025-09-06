@@ -3,36 +3,63 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Bakes By Red</title>
+    <title>Order Now - Bakes by Reds | Place Your Cake Order</title>
+    <meta name="description" content="Place your custom cake order with Bakes by Reds. Choose from our delicious flavors, sizes, and designs. Fast delivery in Eldoret, Kenya." />
+    <meta name="keywords" content="order cake online, custom cake order, cake delivery Eldoret, birthday cake order, wedding cake order" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://bakesbyreds.com/order" />
+    <meta property="og:title" content="Order Now - Bakes by Reds | Place Your Cake Order" />
+    <meta property="og:description" content="Place your custom cake order with Bakes by Reds. Choose from our delicious flavors, sizes, and designs." />
+    <meta property="og:image" content="./images/logo.jpg" />
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="./images/logo.jpg" />
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+    
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <header>
-      <nav>
-        <a href="index.html" class="logo">BAKES BY REDS </a>
-        <ul>
-          <li><a href="./index.html">Home</a></li>
+      <nav class="navbar">
+        <div class="logo">Bakes by Reds</div>
+
+        <!-- Hamburger menu for mobile -->
+        <input type="checkbox" id="menu-toggle" />
+        <label for="menu-toggle" class="menu-icon">&#9776;</label>
+
+        <!-- Navigation links -->
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
           <li><a href="About.html">About Us</a></li>
-          <li><a href="products.html">Menu</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="order.html">Order</a></li>
           <li><a href="gallery.html">Gallery</a></li>
-          <li><a href="Contact.html">Contact us</a></li>
-          <li><a href="order.html">Order now</a></li>
+          <li><a href="Contact.html">Contact</a></li>
         </ul>
 
         <ul>
           <li>
-            <a href="https://instagram.com/bubbletea"
+            <a href="https://instagram.com/bakesbyreds"
               ><ion-icon name="logo-instagram"></ion-icon
             ></a>
           </li>
           <li>
-            <a href="https://twitter.com/bubbletea"
-              ><ion-icon name="logo-twitter"></ion-icon
+            <a href="https://www.tiktok.com/@bakesbyreds"
+              ><ion-icon name="logo-tiktok"></ion-icon
             ></a>
           </li>
           <li>
-            <a href="https://facebooky.com/bubbletea"
-              ><ion-icon name="logo-facebook"></ion-icon
+            <a href="https://wa.me/254718172185"
+              ><ion-icon name="logo-whatsapp"></ion-icon
             ></a>
           </li>
         </ul>
@@ -42,66 +69,108 @@
       <h1>Place Your Order</h1>
       <p>Fill in the form below and we’ll get back to you with confirmation.</p>
 
-      <form action="https://formspree.io/f/xldwozvw" method="POST">
+      <form action="https://formspree.io/f/xldwozvw" method="POST" id="orderForm">
         <!-- Customer Details -->
-        <label for="name">Full Name</label>
-        <input type="text" id="name" name="name" required />
+        <div class="form-group">
+          <label for="name">Full Name *</label>
+          <input type="text" id="name" name="name" required minlength="2" maxlength="50" />
+          <span class="error-message" id="nameError"></span>
+        </div>
 
-        <label for="phone">Phone Number</label>
-        <input type="tel" id="phone" name="phone" required />
+        <div class="form-group">
+          <label for="phone">Phone Number *</label>
+          <input type="tel" id="phone" name="phone" required pattern="[0-9+\-\s()]+" placeholder="+254 7XX XXX XXX" />
+          <span class="error-message" id="phoneError"></span>
+        </div>
 
-        <label for="email">Email (optional)</label>
-        <input type="email" id="email" name="email" />
+        <div class="form-group">
+          <label for="email">Email (optional)</label>
+          <input type="email" id="email" name="email" />
+          <span class="error-message" id="emailError"></span>
+        </div>
 
         <!-- Order Details -->
-        <label for="product">Product</label>
-        <select id="product" name="product" required>
-          <option value="">-- Select a Product --</option>
-          <option value="Vanilla flavor">Vanilla flavour</option>
-          <option value="Orange flavour">Orange flavor</option>
-          <option value="Lemon cake">Lemon cake</option>
-          <option value="Chocolate Cake">Chocolate cake</option>
-          <option value="Bubblegum">Bubblegum</option>
-          <option value="Strawberry">Strawberry</option>
-          <option value="MarbleCake">Marble cake</option>
-          <option value="Passion">Passion</option>
-          <option value="Whiteforest">Whiteforest</option>
-          <option value="Blackforest">Blackforest</option>
-          <option value="Blueberry">Blueberry</option>
-          <option value="Pinacolada">Pinacolada</option>
-          <option value="Rainbow cakes">Rainbow</option>
-        </select>
+        <div class="form-group">
+          <label for="product">Cake Flavor *</label>
+          <select id="product" name="product" required>
+            <option value="">-- Select a Product --</option>
+            <option value="Vanilla flavor">Vanilla flavour</option>
+            <option value="Orange flavour">Orange flavor</option>
+            <option value="Lemon cake">Lemon cake</option>
+            <option value="Chocolate Cake">Chocolate cake</option>
+            <option value="Bubblegum">Bubblegum</option>
+            <option value="Strawberry">Strawberry</option>
+            <option value="MarbleCake">Marble cake</option>
+            <option value="Passion">Passion</option>
+            <option value="Whiteforest">Whiteforest</option>
+            <option value="Blackforest">Blackforest</option>
+            <option value="Blueberry">Blueberry</option>
+            <option value="Pinacolada">Pinacolada</option>
+            <option value="Rainbow cakes">Rainbow</option>
+          </select>
+          <span class="error-message" id="productError"></span>
+        </div>
 
-        <label for="quantity">Quantity</label>
-        <input
-          type="number"
-          id="quantity"
-          name="quantity"
-          min="1"
-          value="1"
-          required
-        />
-        <!-- kg drop-down -->
-        <label for="size">Cake Size</label>
-        <select id="size" name="size" required>
-          <option value="">-- Select Size --</option>
-          <option value="0.5kg">0.5 Kg</option>
-          <option value="1kg">1 Kg</option>
-          <option value="1.5kg">1.5 Kg</option>
-          <option value="2kg">2 Kg</option>
-          <option value="2.5kg">2.5 Kg</option>
-          <option value="3kg">3 Kg</option>
-          <option value="3.5kg">3.5 kg</option>
-          <option value="custom">Custom Size</option>
-        </select>
+        <div class="form-group">
+          <label for="quantity">Quantity *</label>
+          <input
+            type="number"
+            id="quantity"
+            name="quantity"
+            min="1"
+            max="10"
+            value="1"
+            required
+          />
+          <span class="error-message" id="quantityError"></span>
+        </div>
 
-        <label for="details"
-          >Additional Details (flavors, delivery time, etc.)</label
-        >
-        <textarea id="details" name="details"></textarea>
+        <div class="form-group">
+          <label for="size">Cake Size *</label>
+          <select id="size" name="size" required>
+            <option value="">-- Select Size --</option>
+            <option value="0.5kg">0.5 Kg</option>
+            <option value="1kg">1 Kg</option>
+            <option value="1.5kg">1.5 Kg</option>
+            <option value="2kg">2 Kg</option>
+            <option value="2.5kg">2.5 Kg</option>
+            <option value="3kg">3 Kg</option>
+            <option value="3.5kg">3.5 kg</option>
+            <option value="custom">Custom Size</option>
+          </select>
+          <span class="error-message" id="sizeError"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="delivery-date">Preferred Delivery Date</label>
+          <input type="date" id="delivery-date" name="delivery-date" min="" />
+        </div>
+
+        <div class="form-group">
+          <label for="delivery-time">Preferred Delivery Time</label>
+          <select id="delivery-time" name="delivery-time">
+            <option value="">Select time</option>
+            <option value="morning">Morning (8AM - 12PM)</option>
+            <option value="afternoon">Afternoon (12PM - 5PM)</option>
+            <option value="evening">Evening (5PM - 8PM)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="details">Additional Details</label>
+          <textarea id="details" name="details" rows="4" maxlength="300" placeholder="Special decorations, dietary requirements, delivery address, or any other specific requests..."></textarea>
+          <div class="char-count">
+            <span id="charCount">0</span>/300 characters
+          </div>
+        </div>
 
         <!-- Submit -->
-        <button type="submit" class="btn-submit">Submit Order</button>
+        <button type="submit" class="btn-submit" id="submitOrderBtn">
+          <span class="btn-text">Submit Order</span>
+          <span class="btn-loading" style="display: none;">
+            <i class="fas fa-spinner fa-spin"></i> Processing...
+          </span>
+        </button>
       </form>
 
       <a href="products.html" class="back-link">← Back to Products</a>
@@ -168,5 +237,6 @@
       nomodule
       src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"
     ></script>
+    <script src="script.js"></script>
   </body>
 </html>

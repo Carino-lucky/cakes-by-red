@@ -3,36 +3,63 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Bakes By Red</title>
+    <title>About Us - Bakes by Reds | Our Story & Mission</title>
+    <meta name="description" content="Learn about Bakes by Reds - our story, mission, and passion for creating handcrafted cakes with love and fresh ingredients in Eldoret, Kenya." />
+    <meta name="keywords" content="about bakes by reds, cake bakery story, Eldoret bakery, handcrafted cakes, fresh ingredients, custom cakes" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://bakesbyreds.com/about" />
+    <meta property="og:title" content="About Us - Bakes by Reds | Our Story & Mission" />
+    <meta property="og:description" content="Learn about Bakes by Reds - our story, mission, and passion for creating handcrafted cakes with love and fresh ingredients." />
+    <meta property="og:image" content="./images/profile.jpg" />
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="./images/logo.jpg" />
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+    
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <header>
-      <nav>
-        <a href="index.html" class="logo">BAKES BY REDS </a>
-        <ul>
-          <li><a href="./index.html">Home</a></li>
+      <nav class="navbar">
+        <div class="logo">Bakes by Reds</div>
+
+        <!-- Hamburger menu for mobile -->
+        <input type="checkbox" id="menu-toggle" />
+        <label for="menu-toggle" class="menu-icon">&#9776;</label>
+
+        <!-- Navigation links -->
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
           <li><a href="About.html">About Us</a></li>
-          <li><a href="products.html">Menu</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="order.html">Order</a></li>
           <li><a href="gallery.html">Gallery</a></li>
-          <li><a href="Contact.html">Contact us</a></li>
-          <li><a href="order.html">Order now</a></li>
+          <li><a href="Contact.html">Contact</a></li>
         </ul>
 
         <ul>
           <li>
-            <a href="https://instagram.com/bubbletea"
+            <a href="https://instagram.com/bakesbyreds"
               ><ion-icon name="logo-instagram"></ion-icon
             ></a>
           </li>
           <li>
-            <a href="https://twitter.com/bubbletea"
-              ><ion-icon name="logo-twitter"></ion-icon
+            <a href="https://www.tiktok.com/@bakesbyreds"
+              ><ion-icon name="logo-tiktok"></ion-icon
             ></a>
           </li>
           <li>
-            <a href="https://facebooky.com/bubbletea"
-              ><ion-icon name="logo-facebook"></ion-icon
+            <a href="https://wa.me/254718172185"
+              ><ion-icon name="logo-whatsapp"></ion-icon
             ></a>
           </li>
         </ul>
@@ -229,5 +256,6 @@
       nomodule
       src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"
     ></script>
+    <script src="script.js"></script>
   </body>
 </html>
