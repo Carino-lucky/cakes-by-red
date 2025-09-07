@@ -4,27 +4,45 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Order Now - Bakes by Reds | Place Your Cake Order</title>
-    <meta name="description" content="Place your custom cake order with Bakes by Reds. Choose from our delicious flavors, sizes, and designs. Fast delivery in Eldoret, Kenya." />
-    <meta name="keywords" content="order cake online, custom cake order, cake delivery Eldoret, birthday cake order, wedding cake order" />
-    
+    <meta
+      name="description"
+      content="Place your custom cake order with Bakes by Reds. Choose from our delicious flavors, sizes, and designs. Fast delivery in Eldoret, Kenya."
+    />
+    <meta
+      name="keywords"
+      content="order cake online, custom cake order, cake delivery Eldoret, birthday cake order, wedding cake order"
+    />
+
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://bakesbyreds.com/order" />
-    <meta property="og:title" content="Order Now - Bakes by Reds | Place Your Cake Order" />
-    <meta property="og:description" content="Place your custom cake order with Bakes by Reds. Choose from our delicious flavors, sizes, and designs." />
+    <meta
+      property="og:title"
+      content="Order Now - Bakes by Reds | Place Your Cake Order"
+    />
+    <meta
+      property="og:description"
+      content="Place your custom cake order with Bakes by Reds. Choose from our delicious flavors, sizes, and designs."
+    />
     <meta property="og:image" content="./images/logo.jpg" />
-    
+
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="./images/logo.jpg" />
-    
+
     <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
     <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
-    
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -69,17 +87,35 @@
       <h1>Place Your Order</h1>
       <p>Fill in the form below and we’ll get back to you with confirmation.</p>
 
-      <form action="https://formspree.io/f/xldwozvw" method="POST" id="orderForm">
+      <form
+        action="https://formspree.io/f/xldwozvw"
+        method="POST"
+        id="orderForm"
+      >
         <!-- Customer Details -->
         <div class="form-group">
           <label for="name">Full Name *</label>
-          <input type="text" id="name" name="name" required minlength="2" maxlength="50" />
+          <input
+            type="text"
+            id="name"
+            name="name"
+            required
+            minlength="2"
+            maxlength="50"
+          />
           <span class="error-message" id="nameError"></span>
         </div>
 
         <div class="form-group">
           <label for="phone">Phone Number *</label>
-          <input type="tel" id="phone" name="phone" required pattern="[0-9+\-\s()]+" placeholder="+254 7XX XXX XXX" />
+          <input
+            type="tel"
+            id="phone"
+            name="phone"
+            required
+            pattern="[0-9+\-\s()]+"
+            placeholder="+254 7XX XXX XXX"
+          />
           <span class="error-message" id="phoneError"></span>
         </div>
 
@@ -158,7 +194,13 @@
 
         <div class="form-group">
           <label for="details">Additional Details</label>
-          <textarea id="details" name="details" rows="4" maxlength="300" placeholder="Special decorations, dietary requirements, delivery address, or any other specific requests..."></textarea>
+          <textarea
+            id="details"
+            name="details"
+            rows="4"
+            maxlength="300"
+            placeholder="Special decorations, dietary requirements, delivery address, or any other specific requests..."
+          ></textarea>
           <div class="char-count">
             <span id="charCount">0</span>/300 characters
           </div>
@@ -167,7 +209,7 @@
         <!-- Submit -->
         <button type="submit" class="btn-submit" id="submitOrderBtn">
           <span class="btn-text">Submit Order</span>
-          <span class="btn-loading" style="display: none;">
+          <span class="btn-loading" style="display: none">
             <i class="fas fa-spinner fa-spin"></i> Processing...
           </span>
         </button>

@@ -4,27 +4,45 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Contact Us - Bakes by Reds | Get in Touch</title>
-    <meta name="description" content="Contact Bakes by Reds for custom cake orders, inquiries, or questions. Located in Eldoret, Kenya. WhatsApp, email, and social media available." />
-    <meta name="keywords" content="contact bakes by reds, cake order inquiry, Eldoret bakery contact, WhatsApp cake orders, custom cake consultation" />
-    
+    <meta
+      name="description"
+      content="Contact Bakes by Reds for custom cake orders, inquiries, or questions. Located in Eldoret, Kenya. WhatsApp, email, and social media available."
+    />
+    <meta
+      name="keywords"
+      content="contact bakes by reds, cake order inquiry, Eldoret bakery contact, WhatsApp cake orders, custom cake consultation"
+    />
+
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://bakesbyreds.com/contact" />
-    <meta property="og:title" content="Contact Us - Bakes by Reds | Get in Touch" />
-    <meta property="og:description" content="Contact Bakes by Reds for custom cake orders, inquiries, or questions. Located in Eldoret, Kenya." />
+    <meta
+      property="og:title"
+      content="Contact Us - Bakes by Reds | Get in Touch"
+    />
+    <meta
+      property="og:description"
+      content="Contact Bakes by Reds for custom cake orders, inquiries, or questions. Located in Eldoret, Kenya."
+    />
     <meta property="og:image" content="./images/logo.jpg" />
-    
+
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="./images/logo.jpg" />
-    
+
     <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
     <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
-    
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -95,10 +113,21 @@
       <!-- Contact Form -->
       <div class="contact-form">
         <h2>Send Us a Message</h2>
-        <form action="https://formspree.io/f/mldwoyzp" method="POST" id="contactForm">
+        <form
+          action="https://formspree.io/f/mldwoyzp"
+          method="POST"
+          id="contactForm"
+        >
           <div class="form-group">
             <label for="name">Full Name *</label>
-            <input type="text" id="name" name="name" required minlength="2" maxlength="50" />
+            <input
+              type="text"
+              id="name"
+              name="name"
+              required
+              minlength="2"
+              maxlength="50"
+            />
             <span class="error-message" id="nameError"></span>
           </div>
 
@@ -128,7 +157,15 @@
 
           <div class="form-group">
             <label for="message">Message *</label>
-            <textarea id="message" name="message" rows="5" required minlength="10" maxlength="500" placeholder="Tell us about your cake requirements, special occasions, or any questions you have..."></textarea>
+            <textarea
+              id="message"
+              name="message"
+              rows="5"
+              required
+              minlength="10"
+              maxlength="500"
+              placeholder="Tell us about your cake requirements, special occasions, or any questions you have..."
+            ></textarea>
             <span class="error-message" id="messageError"></span>
             <div class="char-count">
               <span id="charCount">0</span>/500 characters
@@ -137,7 +174,7 @@
 
           <button type="submit" id="submitBtn">
             <span class="btn-text">Send Message</span>
-            <span class="btn-loading" style="display: none;">
+            <span class="btn-loading" style="display: none">
               <i class="fas fa-spinner fa-spin"></i> Sending...
             </span>
           </button>
