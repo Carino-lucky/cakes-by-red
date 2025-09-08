@@ -89,20 +89,61 @@ document.addEventListener("DOMContentLoaded", function () {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
 
-      let isValid = true;
+      let isFormValid = true;
       const requiredFields = form.querySelectorAll("[required]");
 
       requiredFields.forEach((field) => {
         if (!validateField({ target: field })) {
-          isValid = false;
+          isFormValid = false;
         }
       });
 
-      if (isValid) {
-        submitForm(form);
-      } else {
+      if (!isFormValid) {
         showNotification("Please correct the errors and try again.", "error");
+        return;
       }
+
+      const submitButton = form.querySelector('button[type="submit"]');
+      const buttonText = submitButton
+        ? submitButton.querySelector(".btn-text, .btnText")
+        : null;
+      const buttonLoading = submitButton
+        ? submitButton.querySelector(".btn-loading, .btnLoading")
+        : null;
+
+      if (submitButton && buttonText && buttonLoading) {
+        submitButton.disabled = true;
+        buttonText.style.display = "none";
+        buttonLoading.style.display = "inline-flex";
+      }
+
+      fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { Accept: "application/json" },
+      })
+        .then((response) => {
+          if (response.ok) {
+            showNotification("Submitted successfully!", "success");
+            form.reset();
+            const formGroups = form.querySelectorAll(".form-group");
+            formGroups.forEach((group) =>
+              group.classList.remove("success", "error")
+            );
+          } else {
+            showNotification("Something went wrong. Try again.", "error");
+          }
+        })
+        .catch(() => {
+          showNotification("Network error. Please try again.", "error");
+        })
+        .finally(() => {
+          if (submitButton && buttonText && buttonLoading) {
+            submitButton.disabled = false;
+            buttonText.style.display = "inline";
+            buttonLoading.style.display = "none";
+          }
+        });
     });
   });
 
@@ -193,79 +234,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
-  // Form submission
-  form.addEventListener("submit", function (e) {
-    e.preventDefault(); // stop default first
-
-    let isValid = true;
-    const requiredFields = form.querySelectorAll("[required]");
-
-    requiredFields.forEach((field) => {
-      if (!validateField({ target: field })) {
-        isValid = false;
-      }
-    });
-
-    if (isValid) {
-      showNotification("Processing your order...", "success");
-
-      // ✅ Use Fetch to send data to Formspree
-      fetch(form.action, {
-        method: "POST",
-        body: new FormData(form),
-        headers: { Accept: "application/json" },
-      })
-        .then((response) => {
-          if (response.ok) {
-            showNotification("Order submitted successfully!", "success");
-            form.reset();
-
-            // ✅ Redirect to thankyou.html after success
-            window.location.href = "thankyou.html";
-          } else {
-            showNotification("Something went wrong. Try again.", "error");
-          }
-        })
-        .catch(() => {
-          showNotification("Network error. Please try again.", "error");
-        });
-    } else {
-      showNotification("Please correct the errors and try again.", "error");
-    }
-  });
-
-  // Show loading state
-  submitBtn.disabled = true;
-  btnText.style.display = `none`;
-  btnLoading.style.display = "flex";
-
-  // Simulate form submission (replace with actual submission logic)
-  setTimeout(() => {
-    // Reset button state
-    submitBtn.disabled = false;
-    btnText.style.display = "inline";
-    btnLoading.style.display = "none";
-
-    // Show success message
-    showNotification(
-      "Thank you! Your message has been sent successfully.",
-      "success"
-    );
-
-    // Reset form
-    form.reset();
-
-    // Clear all validation states
-    const formGroups = form.querySelectorAll(".form-group");
-    formGroups.forEach((group) => {
-      group.classList.remove("success", "error");
-    });
-
-    const errorMessages = form.querySelectorAll(".error-message");
-    errorMessages.forEach((error) => {
-      error.textContent = "";
-    });
-  }, 2000);
+  // (Removed duplicate, erroneous global form submission handler and undefined loading simulation)
 
   // Image lazy loading
   const images = document.querySelectorAll("img[data-src]");
