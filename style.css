@@ -126,7 +126,7 @@ header {
 .logo {
   font-size: 1.8rem;
   font-weight: bold;
-  color: var(--accent-color);
+  color: var(--white);
   text-transform: uppercase;
   letter-spacing: 1px;
 }
